@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The case m = 0 represents the empty set. The ℕ equivalence only applies to infinite sets, and every infinite subset of the positive integers is countably infinite.",
+      "clause": "enumeration",
+      "conclusion": "Either a finite bijective listing or a natural-number bijective listing witnessing avoidance suffices for the set to count as 3-free.",
+      "definitions": "The subtype ↥S consists of the elements of S. An equivalence from Fin m or ℕ to that subtype lists each element exactly once, and .val supplies the listed natural number.",
+      "dependencies": "The Lean statement uses Equiv for bijections and the natural orders on Fin m and ℕ. Countability follows from the ambient set of natural numbers.",
+      "hypotheses": "Positivity of S is enforced when the densities are collected. The three-freeness predicate itself only needs the set and its enumeration.",
+      "nonvacuity": "A one-element positive set has a Fin 1 listing and has no triple of positions. Theorem 3 provides an infinite example of an eligible listing.",
+      "quantifiers": "For each candidate set, the definition asks for existence of a single enumeration that satisfies all three-index constraints. The two existential branches cover finite and infinite listings.",
+      "scope_and_credit": "This encodes the permutation condition in the definition immediately before Theorem 3 on page 3, with the index types made explicit in the frozen assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The midpoint equation covers both positive and negative common difference. A zero common difference would repeat the same entry, which the bijection excludes.",
+      "clause": "subsequence-avoidance",
+      "conclusion": "Every tested triple fails the midpoint equation, so the selected enumeration contains no three-term arithmetic progression as a subsequence.",
+      "definitions": "For distinct natural-number entries the equation a_i + a_k = 2a_j is equivalent, in integer arithmetic, to equality of the successive signed differences.",
+      "dependencies": "Only index strict order and natural-number arithmetic occur in the predicate. Midpoint equality avoids a truncated subtraction on natural numbers.",
+      "hypotheses": "Indices are strictly increasing and may have gaps. The surrounding bijection ensures distinct entries at distinct indices.",
+      "nonvacuity": "The condition can fail for the listing (1,2,3) and hold for the listing (1,3,2). Its truth depends on the chosen ordering, as required by the source.",
+      "quantifiers": "The universal quantifier ranges over every triple of indices. The two implications restrict the tested triples to positions i < j < k.",
+      "scope_and_credit": "Page 3 defines 3-freeness by subsequences, and page 2 explicitly uses the decreasing triple (11,10,9) as an arithmetic progression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every divisor N is at least one. An empty intersection contributes zero, and an endpoint at N belongs to the inclusive interval.",
+      "clause": "upper-density",
+      "conclusion": "The filter limsup returns the upper asymptotic density of S from the ratios of initial-interval counts, in the same direction as the source.",
+      "definitions": "Finset.Icc 1 N is the inclusive interval. Filtering by membership in S and taking its cardinality gives the numerator, and both numerator and denominator are cast to ℝ.",
+      "dependencies": "The target uses Mathlib finite intervals and filtering for counts, real division for proportions and Filter.atTop to express passage to infinity.",
+      "hypotheses": "The density expression is defined for sets of natural numbers. The positivity restriction on the candidate sets appears in the family used by the supremum.",
+      "nonvacuity": "Every count is between zero and N, so the quotient sequence lies in [0,1]. The real limsup is the usual bounded-sequence limsup.",
+      "quantifiers": "The sequence in the limsup runs through all natural indices at infinity. The change N = n + 1 runs through each positive cutoff in order.",
+      "scope_and_credit": "The formula formalizes the upper density immediately before Theorem 3 on page 3. The lower density in the adjacent formula uses liminf and has a separate role.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded as a member of S. Eligible finite sets have density zero, so including them is compatible with the positive-density witness in Theorem 3.",
+      "clause": "eligible-density-supremum",
+      "conclusion": "The resulting real number is the supremum of all eligible upper densities. Equality to one half is imposed in the final target.",
+      "definitions": "Set.Ioi (0 : ℕ) is the set of strictly positive naturals. The comprehension collects values of leSaulnierVijayUpperDensity and sSup takes their real supremum.",
+      "dependencies": "The comprehension uses the preceding enumeration and density definitions. The bound on every interval count and the singleton witness justify the usual real supremum interpretation.",
+      "hypotheses": "All three conditions on the witness S are conjunctive. In particular, it must satisfy the permutation-avoidance predicate as well as the positive-integer condition.",
+      "nonvacuity": "A singleton witnesses density zero and all upper densities are bounded by one, so the real sSup is applied to a nonempty and bounded-above set.",
+      "quantifiers": "A real number belongs to the supremum family exactly when there exists a set of natural numbers that is positive, 3-free and has that number as its upper density.",
+      "scope_and_credit": "This is α specialized to three in the definitions before Theorem 3 on page 3. LeSaulnier and Vijay define β there using lower densities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Theorem 3 supplies an admissible set with upper density one half. A larger admissible density would refute the equality, and a universal cap at one half would give the matching upper bound.",
+      "clause": "conjectured-equality",
+      "conclusion": "The target is the equality α(3) = 1/2. A proof establishes this equality, and a disproof proves its negation for the same family.",
+      "definitions": "leSaulnierVijayAlphaThree is the real supremum over the 3-free positive-integer sets, and (1 / 2 : ℝ) is the real constant one half.",
+      "dependencies": "The target depends on the three-freeness, density and supremum definitions. The paper witness is external partial evidence for the lower bound.",
+      "hypotheses": "Eligibility is built into the supremum, so the final equality has no additional hypotheses and requires no choice of a particular set.",
+      "nonvacuity": "Theorem 3 gives a positive lower bound, and the cardinality bound gives a finite upper bound. The equality selects a specific value of this supremum.",
+      "quantifiers": "The equality is a closed proposition about the supremum. The existential enumeration and the range over all eligible sets lie inside its definitions.",
+      "scope_and_credit": "LeSaulnier and Vijay propose the upper-density equality on page 4 and prove the lower bound on pages 3–4. The β(3) equality belongs to the adjacent question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0147bdf43f7df81d0f7d25918321a95b621ed8fcece25d4d572671ed62a4aef3",
+  "repository": "lean4human/L4H-20261209-172112-F028-LeSaulnierVijayAlpha3UpperDensity",
+  "reviewer_operation": "site-review-W696eICwiemV-Z9PphFHbrgPkdS3qkRTO2njdCI-Md4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The page 3 definitions and the α(3) clause in the final paragraph of page 4 determine the whole registered proposition. The five clauses account for the bijective listing, all strictly increasing position triples, the positive cutoff counts and real limsup, the supremum over 3-free positive-integer subsets, and equality to one half. Theorem 3 establishes the lower bound by construction. The same paragraph also states the lower-density clause and cites the Erdős–Graham partition question, whose conclusions have their own scopes.",
+  "source_digest": "bd120cca64fe3d9db8fab228bd9e442390e8ebae7b34335ed10e1d64671c2112",
+  "target_id": "proposition"
+}
