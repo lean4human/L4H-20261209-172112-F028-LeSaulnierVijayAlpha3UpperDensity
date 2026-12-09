@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-172112-F028-LeSaulnierVijayAlpha3UpperDensity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Call a set $S\\subseteq\\mathbb{Z}_{>0}$ **3-free** if it admits a listing $(a_i)$ of all its elements, each occurring exactly once, such that there are no indices $i<j<k$ with $a_i+a_k=2a_j$. Let\n$$\n\\overline{d}(S)=\\limsup_{n\\to\\infty}\\frac{\\lvert S\\cap\\{1,\\ldots,n\\}\\rvert}{n},\n$$\n\n$$\n\\alpha(3)=\\sup\\bigl\\{\\overline{d}(S)\\mid S\\subseteq\\mathbb{Z}_{>0},\\ S\\text{ is 3-free}\\bigr\\}.\n$$\nLeSaulnier and Vijay conjecture that\n$$\n\\alpha(3)=\\frac{1}{2}.\n$$",
+          "title": "LeSaulnier–Vijay conjecture on the supremum of upper densities of 3-free sets",
+          "value": "The conjecture determines the sharp upper-density bound for the progression-avoidance condition used in the Erdős–Graham two-set partition problem."
+        },
+        "zh": {
+          "statement": "设 $S\\subseteq\\mathbb{Z}_{>0}$。若能将 $S$ 的全部元素各列出一次，得到序列 $(a_i)$，使得不存在满足 $a_i+a_k=2a_j$ 的下标 $i<j<k$，则称 $S$ 为 **3-自由集**。记\n$$\n\\overline{d}(S)=\\limsup_{n\\to\\infty}\\frac{\\lvert S\\cap\\{1,\\ldots,n\\}\\rvert}{n},\n$$\n\n$$\n\\alpha(3)=\\sup\\bigl\\{\\overline{d}(S)\\mid S\\subseteq\\mathbb{Z}_{>0},\\ S\\text{ 为 3-自由集}\\bigr\\}.\n$$\nLeSaulnier 与 Vijay 猜想\n$$\n\\alpha(3)=\\frac{1}{2}.\n$$",
+          "title": "LeSaulnier–Vijay 关于 3-自由集上密度上确界的猜想",
+          "value": "这个猜想确定厄尔德什–格雷厄姆二部划分问题中，满足等差子序列规避条件的集合上密度的最佳上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Timothy D. LeSaulnier",
+          "Sujith Vijay"
+        ],
+        "locator": "Printed p. 4, final paragraph before References, the $\\alpha(3)=1/2$ clause. See p. 3 for the definitions.",
+        "path": "README.md",
+        "prior_credit": "LeSaulnier and Vijay establish $\\alpha(3)\\ge 1/2$ in Theorem 3 on pp. 3–4 by constructing a 3-free set of upper density $1/2$.",
+        "revision": "4310a98d7489c822c38ce7c77eb2d4fc85cfb0d3",
+        "sha256": "bd120cca64fe3d9db8fab228bd9e442390e8ebae7b34335ed10e1d64671c2112"
+      },
+      "state": "preparing",
+      "target_digest": "ce015462e4049a03288d0439a049725f5b59226e35769ec89dac53af6ac2aa89"
+    }
+  }
 }
