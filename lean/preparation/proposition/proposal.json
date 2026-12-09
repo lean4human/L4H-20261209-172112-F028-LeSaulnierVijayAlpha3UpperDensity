@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "it admits a listing $(a_i)$ of all its elements, each occurring exactly once",
+      "id": "enumeration",
+      "lean_fragment": "(∃ (m : ℕ) (e : Fin m ≃ ↥S),\n    leSaulnierVijayAvoidsThreeAP (fun i => (e i).val)) ∨\n  (∃ e : ℕ ≃ ↥S,\n    leSaulnierVijayAvoidsThreeAP (fun i => (e i).val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there are no indices $i<j<k$ with $a_i+a_k=2a_j$",
+      "id": "subsequence-avoidance",
+      "lean_fragment": "∀ i j k : ι, i < j → j < k → a i + a k ≠ 2 * a j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\overline{d}(S)=\\limsup_{n\\to\\infty}\\frac{\\lvert S\\cap\\{1,\\ldots,n\\}\\rvert}{n},",
+      "id": "upper-density",
+      "lean_fragment": "Filter.limsup\n    (fun n : ℕ =>\n      let N := n + 1\n      (((Finset.Icc 1 N).filter (fun k => k ∈ S)).card : ℝ) / (N : ℝ))\n    Filter.atTop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\alpha(3)=\\sup\\bigl\\{\\overline{d}(S)\\mid S\\subseteq\\mathbb{Z}_{>0},\\ S\\text{ is 3-free}\\bigr\\}.",
+      "id": "eligible-density-supremum",
+      "lean_fragment": "sSup {d : ℝ | ∃ S : Set ℕ,\n    S ⊆ Set.Ioi (0 : ℕ) ∧ leSaulnierVijayThreeFree S ∧ d = leSaulnierVijayUpperDensity S}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "LeSaulnier and Vijay conjecture that\n$$\n\\alpha(3)=\\frac{1}{2}.\n$$",
+      "id": "conjectured-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  leSaulnierVijayAlphaThree = (1 / 2 : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4310a98d7489c822c38ce7c77eb2d4fc85cfb0d3",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the upper-density equality in the conjecture on page 4. It takes the real supremum over upper densities of all eligible sets, with finite and infinite enumerations and the same positive cutoff convention as the paper.",
+      "credit": "Timothy D. LeSaulnier and Sujith Vijay pose the equality on page 4 of arXiv:1004.1740v1. Their Theorem 3 on pages 3–4 constructs a 3-free set of upper density one half and establishes the lower bound for the supremum.",
+      "motivation": "LeSaulnier and Vijay study how dense a set of positive integers can be when its elements admit an ordering with no three-term arithmetic progression as a subsequence. They relate the density bounds to the Erdős–Graham question about partitioning the positive integers into two such sets.",
+      "statement": "Call a set $S\\subseteq\\mathbb{Z}_{>0}$ **3-free** if it admits a listing $(a_i)$ of all its elements, each occurring exactly once, such that there are no indices $i<j<k$ with $a_i+a_k=2a_j$. Let\n$$\n\\overline{d}(S)=\\limsup_{n\\to\\infty}\\frac{\\lvert S\\cap\\{1,\\ldots,n\\}\\rvert}{n},\n$$\n\n$$\n\\alpha(3)=\\sup\\bigl\\{\\overline{d}(S)\\mid S\\subseteq\\mathbb{Z}_{>0},\\ S\\text{ is 3-free}\\bigr\\}.\n$$\nLeSaulnier and Vijay conjecture that\n$$\n\\alpha(3)=\\frac{1}{2}.\n$$",
+      "title": "LeSaulnier–Vijay conjecture on the supremum of upper densities of 3-free sets"
+    },
+    "zh": {
+      "contribution": "目标形式化论文第 4 页的上密度等式。它在实数中取所有合格正整数子集的上密度上确界，允许有限枚举和自然数枚举，并沿用原文的正整数截断。",
+      "credit": "Timothy D. LeSaulnier 与 Sujith Vijay 在 arXiv:1004.1740v1 第 4 页提出该等式。两人在第 3–4 页定理 3 构造了上密度为二分之一的 3-自由集，给出上确界的下界。",
+      "motivation": "LeSaulnier 与 Vijay 研究可排列成不含三项等差子序列的正整数子集能有多大密度。论文将密度界用于分析 Erdős 与 Graham 提出的正整数二部划分问题。",
+      "statement": "设 $S\\subseteq\\mathbb{Z}_{>0}$。若能将 $S$ 的全部元素各列出一次，得到序列 $(a_i)$，使得不存在满足 $a_i+a_k=2a_j$ 的下标 $i<j<k$，则称 $S$ 为 **3-自由集**。记\n$$\n\\overline{d}(S)=\\limsup_{n\\to\\infty}\\frac{\\lvert S\\cap\\{1,\\ldots,n\\}\\rvert}{n},\n$$\n\n$$\n\\alpha(3)=\\sup\\bigl\\{\\overline{d}(S)\\mid S\\subseteq\\mathbb{Z}_{>0},\\ S\\text{ 为 3-自由集}\\bigr\\}.\n$$\nLeSaulnier 与 Vijay 猜想\n$$\n\\alpha(3)=\\frac{1}{2}.\n$$",
+      "title": "LeSaulnier–Vijay 关于 3-自由集上密度上确界的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-172112-F028-LeSaulnierVijayAlpha3UpperDensity",
+  "review_scope": {
+    "boundary_cases": "Finite sets have upper density zero and include the empty set. The first cutoff is one and all subsequent positive cutoffs occur. Bijective lists exclude constant triples.",
+    "correspondence": {
+      "conclusion": "The target equates the supremum of the upper densities to the real number one half. Theorem 3 supplies a set attaining one half, so the conjectured optimality asks for the matching upper bound.",
+      "correspondence": "Equivalences with Fin m or ℕ express the two forms of listing, the midpoint equation detects the two directions of a three-term AP, and the interval count with N = n + 1 gives every positive cutoff.",
+      "definitions": "A set is 3-free when it has an order avoiding every three-term AP subsequence. Upper density is the limsup of its proportions in [1,N]. Alpha is the real supremum of these upper densities for eligible sets.",
+      "hypotheses": "Every candidate set is a subset of the positive integers and must admit a bijective listing with strictly increasing index triples checked for both signs of the common difference.",
+      "reviewer": "site-review-W696eICwiemV-Z9PphFHbrgPkdS3qkRTO2njdCI-Md4",
+      "scope": "The scope is the upper-density clause on page 4. The parallel lower-density conjecture is separately numbered, and the cited partition question asks for an additional structural property of the positive integers.",
+      "source_statement": "The final paragraph before the references on printed page 4 conjectures α(3) = 1/2 and β(3) = 1/4. This entry records the α(3) equality. The paragraph immediately before Theorem 3 on page 3 supplies the definitions."
+    },
+    "dependencies": "The frozen target imports Mathlib for intervals, filters, limsup and real supremum. The interval bound and nonempty family give those order operations their intended meanings, and the paper construction is cited as partial credit.",
+    "domains": "The set lives in ℕ with an explicit positivity condition, enumeration indices live in Fin m or ℕ, and both density and supremum are taken in ℝ.",
+    "nonvacuity": "Singletons already make the density family nonempty, interval proportions lie in [0,1], and Theorem 3 supplies an infinite eligible set with upper density one half.",
+    "preparer": "site-publication-4310a98d7489c822c38ce7c77eb2d4fc85cfb0d3",
+    "reviewer": "site-review-W696eICwiemV-Z9PphFHbrgPkdS3qkRTO2njdCI-Md4",
+    "source_sha256": "bd120cca64fe3d9db8fab228bd9e442390e8ebae7b34335ed10e1d64671c2112",
+    "target_digest": "ce015462e4049a03288d0439a049725f5b59226e35769ec89dac53af6ac2aa89"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Timothy D. LeSaulnier",
+      "Sujith Vijay"
+    ],
+    "locator": "Printed p. 4, final paragraph before References, the $\\alpha(3)=1/2$ clause. See p. 3 for the definitions.",
+    "path": "README.md",
+    "prior_credit": "LeSaulnier and Vijay establish $\\alpha(3)\\ge 1/2$ in Theorem 3 on pp. 3–4 by constructing a 3-free set of upper density $1/2$.",
+    "revision": "4310a98d7489c822c38ce7c77eb2d4fc85cfb0d3",
+    "sha256": "bd120cca64fe3d9db8fab228bd9e442390e8ebae7b34335ed10e1d64671c2112"
+  },
+  "source_digest": "bd120cca64fe3d9db8fab228bd9e442390e8ebae7b34335ed10e1d64671c2112",
+  "sources": {
+    "README.md": {
+      "sha256": "bd120cca64fe3d9db8fab228bd9e442390e8ebae7b34335ed10e1d64671c2112"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The entries at any three increasing positions fail the midpoint equation. -/\ndef leSaulnierVijayAvoidsThreeAP {ι : Type} [LT ι] (a : ι → ℕ) : Prop :=\n  ∀ i j k : ι, i < j → j < k → a i + a k ≠ 2 * a j\n\n/-- A finite or infinite enumeration of the set avoiding three-term progressions. -/\ndef leSaulnierVijayThreeFree (S : Set ℕ) : Prop :=\n  (∃ (m : ℕ) (e : Fin m ≃ ↥S),\n    leSaulnierVijayAvoidsThreeAP (fun i => (e i).val)) ∨\n  (∃ e : ℕ ≃ ↥S,\n    leSaulnierVijayAvoidsThreeAP (fun i => (e i).val))\n\n/-- Upper asymptotic density using the positive cutoffs N = n + 1. -/\nnoncomputable def leSaulnierVijayUpperDensity (S : Set ℕ) : ℝ := by\n  classical\n  exact Filter.limsup\n    (fun n : ℕ =>\n      let N := n + 1\n      (((Finset.Icc 1 N).filter (fun k => k ∈ S)).card : ℝ) / (N : ℝ))\n    Filter.atTop\n\n/-- The supremum of upper densities over 3-free sets of positive integers. -/\nnoncomputable def leSaulnierVijayAlphaThree : ℝ :=\n  sSup {d : ℝ | ∃ S : Set ℕ,\n    S ⊆ Set.Ioi (0 : ℕ) ∧ leSaulnierVijayThreeFree S ∧ d = leSaulnierVijayUpperDensity S}\n\n/-- The upper-density clause of LeSaulnier and Vijay's conjecture. -/\ndef wishpool_target_prop : Prop :=\n  leSaulnierVijayAlphaThree = (1 / 2 : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "ce015462e4049a03288d0439a049725f5b59226e35769ec89dac53af6ac2aa89"
+  },
+  "target_id": "proposition"
+}
